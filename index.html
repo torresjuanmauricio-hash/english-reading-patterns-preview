@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>English Reading Patterns</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f4f8f4;--card:#fff;--text:#14231a;--muted:#5b6b60;--green:#166534;--dark:#14532d;--soft:#e7f3ea;--line:#d7e5da;--mark:#bbf7d0}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1710;--card:#15241a;--text:#edf7ef;--muted:#a9bcae;--green:#4ade80;--dark:#bbf7d0;--soft:#1d3325;--line:#2b4634;--mark:#166534}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{max-width:760px;margin:auto;padding:28px 18px 10px}h1{margin:0;color:var(--dark);font-size:clamp(30px,7vw,46px);line-height:1.05}.sub{color:var(--muted);font-size:18px;line-height:1.45}
+main{max-width:760px;margin:auto;padding:14px 18px 42px}.stage{font-weight:700;color:var(--green);letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin:18px 0 10px}
+.lesson{display:flex;justify-content:space-between;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:10px 0;color:var(--text);font-size:18px;cursor:pointer}.lesson b{display:block;font-size:20px}.lesson span{color:var(--muted);font-size:15px}.done{color:var(--green);font-weight:800;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:14px}.back,.btn{border:0;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:700;cursor:pointer}.back{background:var(--soft);color:var(--dark)}.btn{background:var(--green);color:white}.btn.secondary{background:var(--soft);color:var(--dark)}
+@media(prefers-color-scheme:dark){.btn{color:#07130b}}
+h2{font-size:32px;margin:18px 0 6px;color:var(--dark)}.easy{font-size:19px;line-height:1.5}.pattern{display:inline-block;background:var(--soft);color:var(--dark);border-radius:999px;padding:7px 13px;font-weight:800;font-size:20px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.word{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 12px;font-size:30px;font-weight:750;color:var(--text);cursor:pointer}.word small{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:7px}mark{background:var(--mark);color:inherit;border-radius:6px;padding:0 3px}
+.phrase{font-size:26px;line-height:1.4;background:var(--soft);border-radius:18px;padding:18px;margin:18px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.note{color:var(--muted);line-height:1.45}.hidden{display:none}.transfer{font-size:38px;font-weight:800;text-align:center;margin:24px 0}.footer{text-align:center;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<header>
+<h1>English Reading Patterns</h1>
+<p class="sub">Listen. Read aloud. Listen again.<br>See the letters. Hear the sound.</p>
+</header>
+<main>
+<section id="home">
+<div class="stage">Stage 1 · First sounds and short vowels</div>
+<div id="lessons"></div>
+<p class="note">For A1 learners and up. Short lessons. One pattern at a time.</p>
+</section>
+<section id="lesson" class="hidden">
+<button class="back" id="back">← All lessons</button>
+<div class="panel">
+<div class="stage" id="kicker"></div>
+<h2 id="title"></h2>
+<p class="easy" id="easy"></p>
+<span class="pattern" id="pattern"></span>
+<div class="words" id="words"></div>
+<p class="note">Tap a word. Listen. Say it aloud. Tap again and compare.</p>
+<div class="phrase" id="phrase"></div>
+<div class="actions">
+<button class="btn" id="hearPhrase">🔊 Hear the sentence</button>
+<button class="btn secondary" id="slow">Slow voice: off</button>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:26px 0">
+<h2>New word</h2>
+<p class="easy">Read this word aloud first. Then listen.</p>
+<div class="transfer" id="transfer"></div>
+<div class="actions">
+<button class="btn" id="hearTransfer">🔊 Listen now</button>
+<button class="btn secondary" id="complete">I can read this pattern ✓</button>
+</div>
+</div>
+</section>
+<p class="footer">Preview v1 · Stage 1 · 10 lessons</p>
+</main>
+<script>
+const lessons=[
+{n:1,title:'Clear consonant sounds',easy:'Say the first sound clearly.',pattern:'b · d · f · h · l · m · r · s · w',mark:'',words:['bag','dog','fish','hat','light','map','red','sun','water'],phrase:'We read a map.',transfer:'window'},
+{n:2,title:'Short a',easy:'The letter a has a short sound in these words.',pattern:'a = /æ/',mark:'a',words:['cat','map','bag','sad','hand','black','apple','happy','stand'],phrase:'Sam has a black bag.',transfer:'rabbit'},
+{n:3,title:'Short e',easy:'The letter e has a short sound in these words.',pattern:'e = /e/',mark:'e',words:['red','bed','pen','ten','bell','dress','seven','letter','yes'],phrase:'Ben has ten red pens.',transfer:'yellow'},
+{n:4,title:'Short i',easy:'The letter i has a short sound in these words.',pattern:'i = /ɪ/',mark:'i',words:['big','fish','milk','swim','sister','window','six','pink','sit'],phrase:'Kim and Tim swim.',transfer:'winter'},
+{n:5,title:'Short o',easy:'The letter o has a short sound in these words.',pattern:'o = /ɒ/',mark:'o',words:['hot','dog','box','shop','clock','orange','long','song','top'],phrase:'Tom has a hot dog.',transfer:'coffee'},
+{n:6,title:'Short u',easy:'The letter u has a short sound in these words.',pattern:'u = /ʌ/',mark:'u',words:['sun','bus','cup','lunch','under','run','fun','jump','much'],phrase:'Run and jump in the sun.',transfer:'summer'},
+{n:7,title:'Keep the last sound',easy:'Say the last consonant. Do not drop it.',pattern:'final consonant',mark:'',words:['cat','cup','book','fish','hand','milk','cold','help','fast'],phrase:'Keep the last sound clear.',transfer:'gift'},
+{n:8,title:'Voice on, voice off',easy:'Some sounds are quiet. Some sounds use your voice.',pattern:'p/b · t/d · k/g · f/v · s/z',mark:'',words:['pat','bat','ten','den','cap','gap','fan','van','buzz'],phrase:'Pat has a big cap.',transfer:'zebra'},
+{n:9,title:'First consonant groups',easy:'Say the consonants together. Do not add a vowel.',pattern:'st · sp · sk · br · gr · pl',mark:'',words:['school','street','speak','stop','smile','snow','spoon','spring','stand'],phrase:'Speak slowly at school.',transfer:'strong'},
+{n:10,title:'Last consonant groups',easy:'Say every consonant at the end.',pattern:'nd · mp · lk · st · ft',mark:'',words:['hand','stand','lamp','jump','milk','walk','fast','last','gift'],phrase:'Stand and jump fast.',transfer:'help'}
+];
+let current=null,slow=false;
+const done=JSON.parse(localStorage.getItem('erp-done')||'[]');
+function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?.62:.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function marked(word,mark){if(!mark)return word;const i=word.toLowerCase().indexOf(mark);if(i<0)return word;return word.slice(0,i)+'<mark>'+word.slice(i,i+mark.length)+'</mark>'+word.slice(i+mark.length)}
+function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
+function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 10';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
+back.onclick=()=>{lesson.classList.add('hidden');home.classList.remove('hidden');renderHome()};
+hearPhrase.onclick=()=>speak(current.phrase);hearTransfer.onclick=()=>speak(current.transfer);
+slowBtn=document.getElementById('slow');slowBtn.onclick=()=>{slow=!slow;slowBtn.textContent='Slow voice: '+(slow?'on':'off')};
+complete.onclick=()=>{if(!done.includes(current.n)){done.push(current.n);localStorage.setItem('erp-done',JSON.stringify(done))}complete.textContent='Done ✓'};
+renderHome();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
