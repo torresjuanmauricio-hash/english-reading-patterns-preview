@@ -56,7 +56,7 @@ h2{font-size:32px;margin:18px 0 6px;color:var(--dark)}.easy{font-size:19px;line-
 </div>
 </div>
 </section>
-<p class="footer">Preview v3 · Stages 1–3 · 28 lessons</p>
+<p class="footer">Preview v4 · Stages 1–4 · 37 lessons</p>
 </main>
 <script>
 const lessons=[
@@ -89,14 +89,24 @@ const lessons=[
 {n:26,title:'ie, igh and y',easy:'Ie, igh and y can make a long i sound.',pattern:'ie / igh / y = /aɪ/',mark:'',words:['pie','tie','light','night','right','high','fly','my','sky'],phrase:'My kite is high in the sky at night.',transfer:'butterfly'},
 {n:27,title:'ue, ew and ui',easy:'Ue, ew and ui can make an oo sound.',pattern:'ue / ew / ui = /uː/',mark:'',words:['blue','true','glue','new','few','grew','fruit','juice','suit'],phrase:'The new blue suit is true to you.',transfer:'interview'},
 {n:28,title:'oo: long and short',easy:'Oo can be long, like moon. Oo can be short, like book.',pattern:'oo = /uː/ and /ʊ/',mark:'oo',words:['moon','food','school','room','book','look','good','foot','cook'],phrase:'Look at the good book in the room.',transfer:'bedroom'}
+,
+{n:29,title:'ar: vowel + r',easy:'A and r make a strong sound together.',pattern:'ar = /ɑːr/',mark:'ar',words:['car','park','garden','farmer','market','star','hard','party','smart'],phrase:'The farmer parks the car near the market.',transfer:'guitar'},
+{n:30,title:'or and ore',easy:'O and r make one sound together.',pattern:'or / ore = /ɔːr/',mark:'or',words:['morning','short','horse','door','floor','more','before','store','forty'],phrase:'Open the door before the store in the morning.',transfer:'airport'},
+{n:31,title:'er, ir and ur',easy:'Er, ir and ur often have the same sound.',pattern:'er / ir / ur = /ɜːr/',mark:'',words:['teacher','sister','river','bird','first','girl','nurse','purple','turn'],phrase:'The nurse and the teacher turn first.',transfer:'birthday'},
+{n:32,title:'oi and oy',easy:'Oi and oy make the same sound.',pattern:'oi / oy = /ɔɪ/',mark:'',words:['coin','join','noise','voice','boy','toy','enjoy','royal','point'],phrase:'The boy enjoys the toy and the noise.',transfer:'toilet'},
+{n:33,title:'ou and ow',easy:'Ou and ow can make a moving vowel sound.',pattern:'ou / ow = /aʊ/',mark:'',words:['out','house','mouse','cloud','brown','cow','now','town','flower'],phrase:'The brown cow is out near the house now.',transfer:'mountain'},
+{n:34,title:'aw, au and all',easy:'Aw, au and all often make the same sound.',pattern:'aw / au / all = /ɔː/',mark:'',words:['saw','draw','law','autumn','because','small','ball','tall','walk'],phrase:'In autumn, we walk and draw a small ball.',transfer:'daughter'},
+{n:35,title:'The ea family',easy:'Ea has more than one sound. Listen carefully.',pattern:'ea = /iː/ · /e/ · /eɪ/',mark:'ea',words:['eat','read','sea','bread','head','weather','great','break','steak'],phrase:'We eat bread by the sea in great weather.',transfer:'breakfast'},
+{n:36,title:'The ou family',easy:'Ou has many sounds. Listen to each word.',pattern:'ou = many sounds',mark:'ou',words:['out','soup','group','young','country','shoulder','soul','touch','double'],phrase:'The young group touches the soup.',transfer:'journey'},
+{n:37,title:'ough and augh',easy:'Ough and augh are difficult. Learn these words by ear.',pattern:'ough / augh = many sounds',mark:'',words:['though','through','thought','bought','brought','cough','rough','enough','laugh'],phrase:'I thought I bought enough, though.',transfer:'naughty'}
 
 ];
 let current=null,slow=false;
 const done=JSON.parse(localStorage.getItem('erp-done')||'[]');
 function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?.62:.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
 function marked(word,mark){if(!mark)return word;const i=word.toLowerCase().indexOf(mark);if(i<0)return word;return word.slice(0,i)+'<mark>'+word.slice(i,i+mark.length)+'</mark>'+word.slice(i+mark.length)}
-function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11||l.n===19){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':l.n===11?'Stage 2 · Two letters, one sound':'Stage 3 · Long vowels';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
-function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 28';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
+function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11||l.n===19||l.n===29){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':l.n===11?'Stage 2 · Two letters, one sound':l.n===19?'Stage 3 · Long vowels':'Stage 4 · R, diphthongs and vowel families';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
+function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 37';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
 back.onclick=()=>{lesson.classList.add('hidden');home.classList.remove('hidden');renderHome()};
 hearPhrase.onclick=()=>speak(current.phrase);hearTransfer.onclick=()=>speak(current.transfer);
 slowBtn=document.getElementById('slow');slowBtn.onclick=()=>{slow=!slow;slowBtn.textContent='Slow voice: '+(slow?'on':'off')};
