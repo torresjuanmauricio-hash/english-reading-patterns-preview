@@ -56,7 +56,7 @@ h2{font-size:32px;margin:18px 0 6px;color:var(--dark)}.easy{font-size:19px;line-
 </div>
 </div>
 </section>
-<p class="footer">Preview v5 · Stages 1–5 · 44 lessons</p>
+<p class="footer">Preview v6 · Complete · 48 lessons</p>
 </main>
 <script>
 const lessons=[
@@ -107,14 +107,19 @@ const lessons=[
 {n:42,title:'-ing, -er and -est',easy:'Read the end of the word clearly.',pattern:'-ing · -er · -est',mark:'',words:['reading','running','swimming','bigger','biggest','happier','happiest','teacher','singer'],phrase:'The singer is running and reading.',transfer:'interesting'},
 {n:43,title:'-tion, -sion and -cian',easy:'These endings often sound like shun or zhun.',pattern:'-tion · -sion · -cian',mark:'',words:['station','action','education','television','decision','musician','electrician','information','question'],phrase:'The musician asks a question at the station.',transfer:'congratulations'},
 {n:44,title:'-ture, -sure and -ous',easy:'These endings have soft, short sounds.',pattern:'-ture · -sure · -ous · -ious',mark:'',words:['picture','nature','future','measure','pleasure','famous','nervous','delicious','serious'],phrase:'The famous picture of nature is delicious to see.',transfer:'adventure'}
+,
+{n:45,title:'Word stress',easy:'One part of the word is strong. The capital letters show the strong part.',pattern:'TEA-cher · ba-NA-na',mark:'',words:['TEAcher','baNAna','comPUter','PHOto','phoTOgrapher','IMportant','toDAY','YESterday','underSTAND'],phrase:'The teacher understands the important photo.',transfer:'information'},
+{n:46,title:'Schwa: the quiet vowel',easy:'In quiet parts of words, vowels often become a soft uh sound.',pattern:'schwa = /ə/',mark:'',words:['about','again','teacher','mother','problem','family','support','police','breakfast'],phrase:'My mother and family have breakfast again.',transfer:'banana'},
+{n:47,title:'Linking sounds',easy:'Link the last consonant to the next vowel. Do not stop between words.',pattern:'consonant + vowel',mark:'',words:['an apple','turn off','pick it up','come in','look at it','far away','go on','sit down','check it out'],phrase:'Come in, sit down and pick it up.',transfer:'read it again'},
+{n:48,title:'Weak forms',easy:'Small words are often quiet and short in natural speech.',pattern:'a · and · of · to · for · can',mark:'',words:['a cup of tea','bread and butter','fish and chips','come and see','wait for me','go to school','at home','can you help','want to go'],phrase:'Can you wait for me at home?',transfer:'a piece of cake'}
 
 ];
 let current=null,slow=false;
 const done=JSON.parse(localStorage.getItem('erp-done')||'[]');
 function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?.62:.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
 function marked(word,mark){if(!mark)return word;const i=word.toLowerCase().indexOf(mark);if(i<0)return word;return word.slice(0,i)+'<mark>'+word.slice(i,i+mark.length)+'</mark>'+word.slice(i+mark.length)}
-function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11||l.n===19||l.n===29||l.n===38){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':l.n===11?'Stage 2 · Two letters, one sound':l.n===19?'Stage 3 · Long vowels':l.n===29?'Stage 4 · R, diphthongs and vowel families':'Stage 5 · Longer words and endings';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
-function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 44';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
+function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11||l.n===19||l.n===29||l.n===38||l.n===45){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':l.n===11?'Stage 2 · Two letters, one sound':l.n===19?'Stage 3 · Long vowels':l.n===29?'Stage 4 · R, diphthongs and vowel families':l.n===38?'Stage 5 · Longer words and endings':'Stage 6 · Natural speech';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
+function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 48';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
 back.onclick=()=>{lesson.classList.add('hidden');home.classList.remove('hidden');renderHome()};
 hearPhrase.onclick=()=>speak(current.phrase);hearTransfer.onclick=()=>speak(current.transfer);
 slowBtn=document.getElementById('slow');slowBtn.onclick=()=>{slow=!slow;slowBtn.textContent='Slow voice: '+(slow?'on':'off')};
