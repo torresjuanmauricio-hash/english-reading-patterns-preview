@@ -1,3 +1,3 @@
 # English Reading Patterns
 
-Preview PWA. Stage 1: first sounds and short vowels. Monolingual Easy English for A1 learners and up.
+Preview PWA. Stages 1–2: first sounds, short vowels and consonant patterns. Monolingual Easy English for A1 learners and up.
