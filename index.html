@@ -56,7 +56,7 @@ h2{font-size:32px;margin:18px 0 6px;color:var(--dark)}.easy{font-size:19px;line-
 </div>
 </div>
 </section>
-<p class="footer">Preview v2 · Stages 1–2 · 18 lessons</p>
+<p class="footer">Preview v3 · Stages 1–3 · 28 lessons</p>
 </main>
 <script>
 const lessons=[
@@ -78,14 +78,25 @@ const lessons=[
 {n:16,title:'Soft c and soft g',easy:'C and g can be soft before e, i and y.',pattern:'ce · ci · cy · ge · gi · gy',mark:'',words:['city','center','circle','pencil','giraffe','giant','gym','orange','bridge'],phrase:'The giraffe is in the city.',transfer:'gentle'},
 {n:17,title:'Double consonants',easy:'Two same consonants usually make one sound. The vowel before them is short.',pattern:'pp · ll · tt · nn · mm',mark:'',words:['apple','happy','letter','dinner','summer','rabbit','yellow','bell','kiss'],phrase:'Happy rabbits eat apples.',transfer:'tunnel'},
 {n:18,title:'Silent letters',easy:'Some letters are silent. Listen and remember the word.',pattern:'kn · wr · mb · gn · lk',mark:'',words:['know','knee','write','wrong','climb','comb','listen','castle','island'],phrase:'I know the castle on the island.',transfer:'knife'}
+,
+{n:19,title:'Long a with silent e',easy:'A and silent e make a long a sound.',pattern:'a_e = /eɪ/',mark:'a',words:['cake','name','game','late','plane','snake','make','face','table'],phrase:'Make a cake on the table.',transfer:'grape'},
+{n:20,title:'Long i with silent e',easy:'I and silent e make a long i sound.',pattern:'i_e = /aɪ/',mark:'i',words:['bike','time','five','white','smile','drive','write','rice','knife'],phrase:'I ride my white bike at five.',transfer:'sunshine'},
+{n:21,title:'Long o with silent e',easy:'O and silent e make a long o sound.',pattern:'o_e = /oʊ/',mark:'o',words:['home','nose','phone','close','open','over','stone','rose','note'],phrase:'Open the phone at home.',transfer:'homework'},
+{n:22,title:'Long u with silent e',easy:'U and silent e can sound like you or oo.',pattern:'u_e = /juː/ and /uː/',mark:'u',words:['cute','music','use','student','future','tube','flute','June','rule'],phrase:'The student uses music in June.',transfer:'computer'},
+{n:23,title:'ai and ay',easy:'Ai and ay make a long a sound.',pattern:'ai / ay = /eɪ/',mark:'',words:['rain','train','wait','day','play','say','today','birthday','paint'],phrase:'Today we play in the rain.',transfer:'rainbow'},
+{n:24,title:'ee and ea',easy:'Ee and ea often make a long e sound.',pattern:'ee / ea = /iː/',mark:'',words:['see','tree','green','sleep','read','eat','teacher','please','sea'],phrase:'Please read under the green tree.',transfer:'weekend'},
+{n:25,title:'oa and ow',easy:'Oa and ow can make a long o sound.',pattern:'oa / ow = /oʊ/',mark:'',words:['boat','coat','road','soap','snow','window','yellow','slow','know'],phrase:'I know the slow boat on the road.',transfer:'tomorrow'},
+{n:26,title:'ie, igh and y',easy:'Ie, igh and y can make a long i sound.',pattern:'ie / igh / y = /aɪ/',mark:'',words:['pie','tie','light','night','right','high','fly','my','sky'],phrase:'My kite is high in the sky at night.',transfer:'butterfly'},
+{n:27,title:'ue, ew and ui',easy:'Ue, ew and ui can make an oo sound.',pattern:'ue / ew / ui = /uː/',mark:'',words:['blue','true','glue','new','few','grew','fruit','juice','suit'],phrase:'The new blue suit is true to you.',transfer:'interview'},
+{n:28,title:'oo: long and short',easy:'Oo can be long, like moon. Oo can be short, like book.',pattern:'oo = /uː/ and /ʊ/',mark:'oo',words:['moon','food','school','room','book','look','good','foot','cook'],phrase:'Look at the good book in the room.',transfer:'bedroom'}
 
 ];
 let current=null,slow=false;
 const done=JSON.parse(localStorage.getItem('erp-done')||'[]');
 function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?.62:.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
 function marked(word,mark){if(!mark)return word;const i=word.toLowerCase().indexOf(mark);if(i<0)return word;return word.slice(0,i)+'<mark>'+word.slice(i,i+mark.length)+'</mark>'+word.slice(i+mark.length)}
-function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':'Stage 2 · Two letters, one sound';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
-function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 18';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
+function renderHome(){const box=document.getElementById('lessons');box.innerHTML='';lessons.forEach(l=>{if(l.n===1||l.n===11||l.n===19){const h=document.createElement('div');h.className='stage';h.textContent=l.n===1?'Stage 1 · First sounds and short vowels':l.n===11?'Stage 2 · Two letters, one sound':'Stage 3 · Long vowels';box.appendChild(h)}const b=document.createElement('button');b.className='lesson';b.innerHTML=`<div><b>${l.n}. ${l.title}</b><span>${l.pattern}</span></div><div class="done">${done.includes(l.n)?'✓ Done':'→'}</div>`;b.onclick=()=>openLesson(l);box.appendChild(b)})}
+function openLesson(l){current=l;document.getElementById('home').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');kicker.textContent='Lesson '+l.n+' of 28';title.textContent=l.title;easy.textContent=l.easy;pattern.textContent=l.pattern;phrase.textContent=l.phrase;transfer.innerHTML=marked(l.transfer,l.mark);const box=document.getElementById('words');box.innerHTML='';l.words.forEach(w=>{const b=document.createElement('button');b.className='word';b.innerHTML=marked(w,l.mark)+'<small>Tap · listen · say</small>';b.onclick=()=>speak(w);box.appendChild(b)});window.scrollTo(0,0)}
 back.onclick=()=>{lesson.classList.add('hidden');home.classList.remove('hidden');renderHome()};
 hearPhrase.onclick=()=>speak(current.phrase);hearTransfer.onclick=()=>speak(current.transfer);
 slowBtn=document.getElementById('slow');slowBtn.onclick=()=>{slow=!slow;slowBtn.textContent='Slow voice: '+(slow?'on':'off')};
